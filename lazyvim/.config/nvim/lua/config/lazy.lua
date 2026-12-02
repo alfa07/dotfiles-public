@@ -1,3 +1,9 @@
+-- Host-specific setup (e.g. proxies for plugin downloads): optional, untracked
+-- lua/config/site.lua (see AGENTS.md). Loaded before lazy.nvim bootstraps.
+if (vim.uv or vim.loop).fs_stat(vim.fn.stdpath("config") .. "/lua/config/site.lua") then
+  require("config.site")
+end
+
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"

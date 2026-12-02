@@ -1,7 +1,14 @@
+# Host-specific settings: optional, untracked conf.d/site.fish (autoloaded; see AGENTS.md).
+
 if status is-interactive
     fish_vi_key_bindings
-    atuin init fish | source
-    starship init fish | source
+    command -q atuin; and atuin init fish | source
+    # some hosts ship the prompt as `starship-rs`
+    if command -q starship
+        starship init fish | source
+    else if command -q starship-rs
+        starship-rs init fish | source
+    end
 
     function fzf-complete-from-tmux
         tmux capture-pane -pS -100 | \

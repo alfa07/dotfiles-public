@@ -16,3 +16,7 @@
 #
 # You can remove these comments if you want or leave
 # them for future reference.
+# Host-specific settings: optional, untracked site.nu next to this file (see
+# AGENTS.md). `source` needs a parse-time path that exists, hence /dev/null.
+const site_nu = ($nu.default-config-dir | path join 'site.nu')
+source (if ($site_nu | path exists) { $site_nu } else { '/dev/null' })

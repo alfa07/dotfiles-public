@@ -3,3 +3,9 @@ bin/bin/clipcast
 lazyvim/.config/nvim/spell/en.utf-8.add.spl
 nushell/.config/nushell/history.txt
 **/lazygit/state.yml
+# Host-specific site files (see AGENTS.md): never published, synced out-of-band
+zsh/.zsh/site.zsh
+zsh/.zsh/site.zshenv
+fish/.config/fish/conf.d/site.fish
+nushell/.config/nushell/site.nu
+lazyvim/.config/nvim/lua/config/site.lua

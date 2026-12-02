@@ -52,36 +52,6 @@ over the file:
 sync-claude-config
 ```
 
-On Snowflake Cortex workspaces the `sf ai claude` launcher forces
-`ANTHROPIC_MODEL=claude-sonnet-4-6` into Claude's environment; a shell
-`export`/`unset` can't beat it (sf sets it downstream of the shell). The script
-detects the Cortex base URL and pins `env.ANTHROPIC_MODEL=claude-opus-4-8[1m]`
-in `settings.json`, which Claude applies over the inherited value at startup.
-The `[1m]` is a client-side annotation, not a wire id: Claude strips it and
-sends the bare `claude-opus-4-8` (the only id the proxy accepts) plus the
-`anthropic-beta: context-1m-2025-08-07` header, giving Opus 4.8 with 1M context.
-Other machines are left untouched.
-
-## Git hooks
-
-This repo ships commit hooks in `.githooks/` that enforce the commit identity
-and block `Co-Authored-By:` trailers. Git does not run tracked hooks on clone
-(that would be a security hole), so enable them once per clone:
-
-```bash
-git config --local core.hooksPath .githooks
-```
-
-Once enabled:
-
-- **`pre-commit`** rejects the commit unless the author *and* committer email
-  are `maximsok@gmail.com`. On mismatch it prints the fix:
-  `git config --local user.name "Maxim Sokolov" && git config --local user.email "maximsok@gmail.com"`.
-- **`commit-msg`** rejects any message containing a `Co-Authored-By:` trailer.
-
-The hooks are repo-local on purpose — a global hook would break commits made
-under other identities (e.g. work repos).
-
 ## Multi-machine sync workflow
 
 These dotfiles are shared across several machines/locations. `main` is the
@@ -135,6 +105,37 @@ if-shell 'uname | grep -q Darwin' 'set -g @something "mac-value"'
 ```
 
 Keep the guard next to the change so the intent is obvious at the merge.
+
+## Host-specific (site) settings
+
+Some hosts need settings that don't belong in a public repo. They live in
+untracked, gitignored *site files* inside the repo. Each tool loads its site
+file only if it exists, so nothing changes on hosts that don't have one:
+
+| Tool    | Site file                                  | Loaded by                     |
+| ------- | ------------------------------------------ | ----------------------------- |
+| zsh     | `zsh/.zsh/site.zsh`                        | `.zshrc` (also sets `IS_WORK=1`) |
+| zsh env | `zsh/.zsh/site.zshenv`                     | `.zshenv` (otherwise it exports `DISPLAY=:99`) |
+| fish    | `fish/.config/fish/conf.d/site.fish`       | fish's `conf.d` autoload      |
+| nushell | `nushell/.config/nushell/site.nu`          | `env.nu`                      |
+| neovim  | `lazyvim/.config/nvim/lua/config/site.lua` | `lua/config/lazy.lua`         |
+
+- Site files never go through git; a file-sync tool that snapshots the whole
+  `~/dotfiles` directory (ignored files included) carries them to new hosts.
+  Keep the repo at `~/dotfiles` for that: such tools store symlinks as links,
+  so a repo elsewhere would leave the stow symlinks dangling. On a new host,
+  zsh starts without its site settings until the first sync.
+- Anything host- or employer-specific goes in a site file, never in a tracked
+  file. Tracked files may only check whether a site file exists.
+- On work hosts (`IS_WORK=1`, set when `site.zsh` exists): secrets are never
+  sourced and there's no ssh-agent autostart.
+- `.zshenv` restores zsh's default `fpath` when an exported `FPATH` (for
+  example lmod's) has replaced it. Without that, `compinit` is missing and
+  startup hangs in the `command_not_found_handler`.
+- Not stowed on work hosts: `secrets`, `git` (included from the host's own
+  `~/.gitconfig` via `include.path` so its settings survive), `gh` (on a
+  keyring-less host `gh auth login` would write the token into the tracked
+  `hosts.yml`), `claude`, `codex`, and the macOS-only packages.
 
 ## Components
 
