@@ -263,6 +263,15 @@ if [[ -e $HOME/.local/bin/mise ]]; then
   eval "$($HOME/.local/bin/mise activate zsh)"
 fi
 
+# PARA workspace configuration
+export PARA_MODE="od"
+export PARA_GDRIVE_LOCAL="$HOME/gdrive"
+export PARA_GDRIVE_REMOTE="secondbrain"
+export PARA_ROOT="$HOME/gdrive"
+
+# Google Drive auto-mount (managed by gdrive-mount plugin)
+{ [ -f ~/.claude/gdrive-mount-scripts/auto-mount.sh ] && source ~/.claude/gdrive-mount-scripts/auto-mount.sh; } &>/dev/null &!
+
 # [[ SHOULD BE LAST ]]
 # Automatically switch to tmux session if exists
 if [[ -n "$SSH_CONNECTION" ]] && [[ -z "$TMUX" ]]; then
@@ -273,11 +282,3 @@ if [[ -n "$SSH_CONNECTION" ]] && [[ -z "$TMUX" ]]; then
     # tmux new-session -As "$SESSION"
 fi
 
-# PARA workspace configuration
-export PARA_MODE="od"
-export PARA_GDRIVE_LOCAL="$HOME/gdrive"
-export PARA_GDRIVE_REMOTE="secondbrain"
-export PARA_ROOT="$HOME/gdrive"
-
-# Google Drive auto-mount (managed by gdrive-mount plugin)
-{ [ -f ~/.claude/gdrive-mount-scripts/auto-mount.sh ] && source ~/.claude/gdrive-mount-scripts/auto-mount.sh; } &>/dev/null &!
