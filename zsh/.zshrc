@@ -196,6 +196,11 @@ fi
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
 # zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 # source <(carapace _carapace)
+# fzf key bindings/completion (~/.fzf.zsh from the fzf package). Loaded after
+# zsh-vi-mode init so its keymaps don't clobber them; atuin below rebinds ^R.
+if [[ "$(uname -s)" == "Darwin" && -r ~/.fzf.zsh ]]; then
+  zvm_after_init_commands+=('source ~/.fzf.zsh')
+fi
 if command -v atuin &> /dev/null; then
   eval "$(atuin init zsh)"
   zvm_after_init_commands+=("bindkey '^r' _atuin_search_widget")
