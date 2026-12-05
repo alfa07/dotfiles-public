@@ -75,7 +75,7 @@ fi
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-source $HOME/.config/broot/launcher/bash/br
+[[ -r $HOME/.config/broot/launcher/bash/br ]] && source $HOME/.config/broot/launcher/bash/br
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -95,9 +95,9 @@ if [[ "$(uname -s)" == "Linux" ]]; then
   alias pbcopy="xclip -in -sel clip"
   alias pbpaste="xclip -out -sel clip"
 elif [[ "$(uname -s)" == "Darwin" ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+  [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
   export PYENV_ROOT="$HOME/.pyenv"
-  eval "$(pyenv init -)"
+  command -v pyenv >/dev/null && eval "$(pyenv init -)"
    # echo "macOS"
   export PATH=$HOME/.local/bin:$PATH
   # pnpm
@@ -109,7 +109,7 @@ elif [[ "$(uname -s)" == "Darwin" ]]; then
   # pnpm end
 fi
 
-source $HOME/.config/broot/launcher/bash/br
+[[ -r $HOME/.config/broot/launcher/bash/br ]] && source $HOME/.config/broot/launcher/bash/br
 export EDITOR=nvim
 # echo "script dir" $SCRIPT_DIR
 
