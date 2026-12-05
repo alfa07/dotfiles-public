@@ -15,7 +15,7 @@ fi
 # Host-specific env: optional, untracked ~/.zsh/site.zshenv (see AGENTS.md).
 if [[ -r ~/.zsh/site.zshenv ]]; then
   source ~/.zsh/site.zshenv
-else
+elif [[ "$(uname -s)" == "Linux" ]]; then
   # Headless Xvfb on :99 is always-on (started at boot).
   # Export here so every zsh (including new tmux client attaches) carries DISPLAY,
   # which prevents tmux update-environment from recording `-DISPLAY` at the session level.

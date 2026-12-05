@@ -115,7 +115,7 @@ file only if it exists, so nothing changes on hosts that don't have one:
 | Tool    | Site file                                  | Loaded by                     |
 | ------- | ------------------------------------------ | ----------------------------- |
 | zsh     | `zsh/.zsh/site.zsh`                        | `.zshrc` (also sets `IS_WORK=1`) |
-| zsh env | `zsh/.zsh/site.zshenv`                     | `.zshenv` (otherwise it exports `DISPLAY=:99`) |
+| zsh env | `zsh/.zsh/site.zshenv`                     | `.zshenv` (otherwise, on Linux, it exports `DISPLAY=:99`) |
 | fish    | `fish/.config/fish/conf.d/site.fish`       | fish's `conf.d` autoload      |
 | nushell | `nushell/.config/nushell/site.nu`          | `env.nu`                      |
 | neovim  | `lazyvim/.config/nvim/lua/config/site.lua` | `lua/config/lazy.lua`         |
