@@ -279,11 +279,11 @@ if [[ -e $HOME/.local/bin/mise ]]; then
   eval "$($HOME/.local/bin/mise activate zsh)"
 fi
 
-# PARA workspace configuration
-export PARA_MODE="od"
-export PARA_GDRIVE_LOCAL="$HOME/gdrive"
-export PARA_GDRIVE_REMOTE="secondbrain"
-export PARA_ROOT="$HOME/gdrive"
+# PARA workspace configuration (defaults; a host can override in ~/.zsh/site.zsh)
+export PARA_MODE="${PARA_MODE:-od}"
+export PARA_GDRIVE_LOCAL="${PARA_GDRIVE_LOCAL:-$HOME/gdrive}"
+export PARA_GDRIVE_REMOTE="${PARA_GDRIVE_REMOTE:-secondbrain}"
+export PARA_ROOT="${PARA_ROOT:-$HOME/gdrive}"
 
 # Google Drive auto-mount (managed by gdrive-mount plugin)
 { [ -f ~/.claude/gdrive-mount-scripts/auto-mount.sh ] && source ~/.claude/gdrive-mount-scripts/auto-mount.sh; } &>/dev/null &!
