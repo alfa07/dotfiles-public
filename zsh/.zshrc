@@ -158,7 +158,7 @@ fi
 export PATH="$HOME/go/bin:/usr/local/go/bin:$PATH"
 
 # Claude Code without permission prompts
-alias yolo='claude --dangerously-skip-permissions'
+alias yolo='claude --dangerously-skip-permissions --secure-internet-mode'
 
 # Kubernetes
 alias k=kubectl
