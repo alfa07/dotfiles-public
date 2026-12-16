@@ -14,7 +14,19 @@ vim.opt.imsearch = 0
 
 opt.clipboard = "unnamedplus"
 
-if vim.fn.has("unix") == 1 then
+if vim.env.TERM_PROGRAM == "rex" then
+  -- No clipboard tool reaches the rex client, so copy over OSC 52. Paste from nvim's own register: an OSC 52
+  -- paste query stalls until the terminal answers, and many terminals refuse to.
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+  end
+  vim.g.clipboard = {
+    name = "OSC 52 (rex)",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+elseif vim.fn.has("unix") == 1 then
   if vim.fn.executable("xclip") == 1 then
     vim.g.clipboard = {
       name = "xclip",
